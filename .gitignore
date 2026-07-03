@@ -96,3 +96,6 @@ Desktop.ini
 .directory
 .Trash-*
 .nfs*
+
+# Local Netlify folder
+.netlify
