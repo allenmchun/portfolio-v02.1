@@ -8,13 +8,14 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', sans-serif;
-    background-color: black;
+    background-color: #0A0A0A;
   }
   
   body {
     @apply font-sans;
     font-family: 'Inter', sans-serif;
-    background-color: black;
+    background-color: #0A0A0A;
+    color: white;
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -24,12 +25,105 @@
 }
 
 @layer components {
+  .theme-surface {
+    @apply bg-[#0A0A0A] text-white transition-colors duration-300;
+  }
+
+  .theme-text {
+    @apply text-white transition-colors duration-300;
+  }
+
+  .theme-muted-text {
+    @apply text-gray-300 transition-colors duration-300;
+  }
+
+  .theme-border {
+    @apply border-gray-800 transition-colors duration-300;
+  }
+
+  .theme-underline-muted {
+    @apply bg-white/20 transition-colors duration-300;
+  }
+
+  .theme-underline-active {
+    @apply bg-white transition-colors duration-300;
+  }
+
+  .theme-toggle {
+    @apply text-white hover:bg-white/10;
+  }
+
+  .theme-logo {
+    @apply brightness-0 invert transition-[filter] duration-300;
+  }
+
+  .theme-fade-left {
+    @apply bg-gradient-to-r from-[#0A0A0A] to-transparent transition-colors duration-300;
+  }
+
+  .theme-fade-right {
+    @apply bg-gradient-to-l from-[#0A0A0A] to-transparent transition-colors duration-300;
+  }
+
+  .theme-project-border {
+    @apply border-gray-700 transition-colors duration-300;
+  }
+
+  body.site-light {
+    background-color: white;
+    color: black;
+  }
+
+  body.site-light .theme-surface {
+    @apply bg-white text-black;
+  }
+
+  body.site-light .theme-text {
+    @apply text-black;
+  }
+
+  body.site-light .theme-muted-text {
+    @apply text-gray-700;
+  }
+
+  body.site-light .theme-border {
+    @apply border-gray-200;
+  }
+
+  body.site-light .theme-underline-muted {
+    @apply bg-black/20;
+  }
+
+  body.site-light .theme-underline-active {
+    @apply bg-black;
+  }
+
+  body.site-light .theme-toggle {
+    @apply text-black hover:bg-black/10;
+  }
+
+  body.site-light .theme-logo {
+    filter: none;
+  }
+
+  body.site-light .theme-project-border {
+    border-color: #FFFFF0;
+  }
+
+  body.site-light .theme-fade-left {
+    @apply bg-gradient-to-r from-white to-transparent;
+  }
+
+  body.site-light .theme-fade-right {
+    @apply bg-gradient-to-l from-white to-transparent;
+  }
+
   .section-padding {
     @apply py-16 px-4 sm:px-6 lg:px-8;
   }
   
   .container-max {
-    @apply max-w-7xl mx-auto;
+    @apply w-full max-w-7xl mx-auto;
   }
   
   .btn-primary {

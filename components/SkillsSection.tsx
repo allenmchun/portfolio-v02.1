@@ -2,10 +2,11 @@
 
 import { motion } from 'framer-motion'
 import SkillsCarousel from './SkillsCarousel'
+import { HoverTextScramble } from './HoverTextScramble'
 
 export default function SkillsSection() {
   return (
-    <section id="skills" className="min-h-screen bg-black text-white flex flex-col justify-center">
+    <section id="skills" className="theme-surface min-h-screen flex flex-col justify-center">
       <div className="container-max px-8 lg:px-16 text-center">
         {/* Section Title */}
         <motion.div
@@ -14,8 +15,8 @@ export default function SkillsSection() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl sm:text-3xl lg:text-4xl font-normal leading-tight">
-            Technical Skills
+          <h2 className="text-[1.6875rem] lg:text-[2.025rem] font-normal leading-tight">
+            <HoverTextScramble text="Technical Skills" />
           </h2>
         </motion.div>
         

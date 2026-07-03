@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: "ac's portfolio",
+  title: "allen",
   description: "ac's portfolio - Data-driven solutions",
 }
 

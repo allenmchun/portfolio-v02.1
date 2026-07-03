@@ -36,7 +36,7 @@ export default function Navbar() {
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className="fixed top-0 left-0 right-0 z-50 bg-black text-white"
+      className="theme-surface fixed top-0 left-0 right-0 z-50"
     >
       <div className="container-max px-8 lg:px-16">
         <div className="flex items-center justify-between h-20">
@@ -45,13 +45,20 @@ export default function Navbar() {
             whileHover={{ scale: 1.05 }}
             className="flex items-center"
           >
-            <Image
-              src="/images/logo_ac.png"
-              alt="AC Logo"
-              width={32}
-              height={32}
-              className="object-contain brightness-0 invert"
-            />
+            <button
+              type="button"
+              aria-label="Go to home"
+              onClick={() => scrollToSection('#home')}
+              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
+            >
+              <Image
+                src="/images/logo_ac.png"
+                alt="AC Logo"
+                width={30}
+                height={30}
+                className="theme-logo h-[30px] w-[30px] object-contain"
+              />
+            </button>
           </motion.div>
 
           {/* Desktop Navigation */}
@@ -62,7 +69,7 @@ export default function Navbar() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => scrollToSection(item.href)}
-                className="text-white hover:text-gray-300 transition-colors duration-200 font-medium"
+                className="theme-text text-[0.9rem] hover:opacity-70 transition-opacity duration-200 font-medium"
               >
                 {item.name}
               </motion.button>
@@ -72,7 +79,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-white hover:text-gray-300 transition-colors duration-200"
+            className="theme-text md:hidden p-2 rounded-lg hover:opacity-70 transition-opacity duration-200"
           >
             <svg
               className="w-6 h-6"
@@ -105,14 +112,14 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="md:hidden bg-black border-t border-gray-800"
+            className="theme-surface theme-border md:hidden border-t"
           >
             <div className="px-8 py-6 space-y-4">
               {navItems.map((item) => (
                 <button
                   key={item.name}
                   onClick={() => scrollToSection(item.href)}
-                  className="block w-full text-left text-white hover:text-gray-300 px-4 py-3 rounded-lg transition-colors duration-200 font-medium"
+                  className="theme-text block w-full text-left text-[0.9rem] hover:opacity-70 px-4 py-3 rounded-lg transition-opacity duration-200 font-medium"
                 >
                   {item.name}
                 </button>
